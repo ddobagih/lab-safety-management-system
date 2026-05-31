@@ -1,5 +1,6 @@
 const express = require("express");
 const path = require("path");
+const wasteService = require("../services/WasteService");
 
 const router = express.Router();
 
@@ -8,7 +9,15 @@ function showWasteRegisterPage(req, res) {
 }
 
 function submitWasteRegister(req, res) {
-  // TODO: 구현 및 단위시험 예정
+  try {
+    const wasteInfo = wasteService.registerWaste(req.body);
+    res.status(201).json({
+      message: "폐기물 정보가 등록되었습니다.",
+      data: wasteInfo,
+    });
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
 }
 
 function showWasteRequestPage(req, res) {
@@ -16,7 +25,15 @@ function showWasteRequestPage(req, res) {
 }
 
 function submitWasteRequest(req, res) {
-  // TODO: 구현 및 단위시험 예정
+  try {
+    const wasteInfo = wasteService.requestWasteProcessing(req.body.wasteId);
+    res.status(200).json({
+      message: "폐기물 처리 요청 상태가 대기로 전환되었습니다.",
+      data: wasteInfo,
+    });
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
 }
 
 router.get("/register", showWasteRegisterPage);
